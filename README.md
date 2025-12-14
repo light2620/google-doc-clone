@@ -24,7 +24,7 @@
 
 - **Other Tools:**
   - TypeScript
-  - Docker
+ 
 
 ## ▶️ Getting Started
 
@@ -40,7 +40,7 @@ Here's what you need to be able to run the application locally:
 
 ## 💻 Development
 
-### 🟢 Setup (without Docker) :
+### 🟢 Setup
 
 1. Clone the repo. (or fork https://github.com/KshitijTodkar48/Google-Docs-Clone/fork).
 
@@ -66,66 +66,81 @@ Here's what you need to be able to run the application locally:
    ```
 
    
-4. Set up your `.env` variables.
+# Google-Docs-Clone
 
-   Create a new file named `.env` in `Google-Docs-Clone/server` directory.
+Collaborative rich-text editor inspired by Google Docs — real-time editing, live sync across clients, and a lightweight server backend.
 
-   In the server `.env` file, add a variable named `DATABASE_URL`.
-   
-   - You will need you own MongoDB database (local or cloud). Put its link under `DATABASE_URL` in the `.env` file.
+**Repository structure (high level)**
 
-   Add another variable named `CLIENT_ORIGIN` and set its value to `http://localhost:5173`.
+- `client/` — Vite + React + TypeScript front-end (Quill-based editor, UI components).
+- `server/` — Node.js backend (document persistence, WebSocket/Socket.io integration).
+- `docker-compose.yml` — optional Docker setup to run client + server together.
 
-  
-5. Run the following command:
-   
-    ```sh
-    npm run dev
-    ```
+## Key Features
 
-  Now the backend server will be running on http://localhost:3000
+- Real-time collaborative editing with live sync between multiple users
+- Rich-text editing powered by Quill
+- Server-backed document storage (MongoDB)
+- Simple REST and WebSocket endpoints for document CRUD and real-time events
+- Docker-ready for quick local full-stack runs
 
-6. Open a new terminal and go to the client directory.
+## Tech Stack
 
-   ```sh
-   cd client
-   ```
+- Frontend: React, Vite, TypeScript, Quill, Tailwind CSS
+- Backend: Node.js, Express (or minimal HTTP server), Socket.io (real-time)
+- Database: MongoDB (connection via `DATABASE_URL` env)
+- Dev / Ops: Docker, Docker Compose
 
-7. Install the client dependencies with npm/yarn.
+## Quickstart (Local)
 
-   ```sh
-   npm install
-   ```
+Prerequisites: Node.js 18+, npm or yarn, MongoDB (local or cloud).
 
-8. Set up your `.env` variables.
+1. Clone the repository
 
-   Create a new file named `.env` in `Google-Docs-Clone/client` directory.
-   
-   In that file, add a variable named `VITE_SERVER_URL` and set its value to `http://localhost:3000`.
-   
-10. Run the following command: 
-    ```sh
-    npm run dev
-    ```
-    
- The React app will be running on http://localhost:5173
+```bash
+git clone
+cd Google-Docs-Clone
+```
+
+2. Start the backend
+
+```bash
+cd server
+npm install
+# create a .env with DATABASE_URL and CLIENT_ORIGIN
+npm run dev
+```
+
+Default: backend runs at `http://localhost:3000`.
+
+3. Start the frontend
+
+```bash
+cd ../client
+npm install
+# create a .env with VITE_SERVER_URL=http://localhost:3000
+npm run dev
+```
+
+Default: frontend runs at `http://localhost:5173`.
 
 
-## 🐋 Setup (with Docker) :
+## Environment Variables
 
-1. Set up environment variables:
-   - Follow the steps 4 and 8 in the above 'Setup without docker' guide.
-     
+- `server/.env`:
+  - `DATABASE_URL` — MongoDB connection string (required)
+  - `CLIENT_ORIGIN` — frontend origin (e.g. `http://localhost:5173`)
 
-2. Run the following command in the root directory: 
-    ```sh
-    docker-compose up
-    ```
+- `client/.env`:
+  - `VITE_SERVER_URL` — backend URL (e.g. `http://localhost:3000`)
 
-Now the application will be running on http://localhost:5173
+## Useful NPM Scripts
+
+- `server`: `npm run dev` — run backend in development
+- `client`: `npm run dev` — run frontend in development
+- `docker-compose up` — run full stack via Docker
 
 
-## ▶️ Preview
 
-https://github.com/KshitijTodkar48/Google-Docs-Clone/assets/120639775/a7dc1200-3617-4214-b065-339a55eaad59
+
 
